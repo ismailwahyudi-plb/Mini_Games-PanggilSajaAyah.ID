@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Play, Award, Search, Footprints, RotateCw, X } from 'lucide-react';
+import { Volume2, VolumeX, Play, Award, Search, Footprints, RotateCw, X, Maximize2, Minimize2 } from 'lucide-react';
 import { CharacterPOV, LevelId } from '../types/game';
 import { CHAPTERS, LEVELS, LEVEL_ORDER } from '../data/levels';
 import {
@@ -16,6 +16,9 @@ interface TitleScreenProps {
   unlockedStickers: LevelId[];
   muted: boolean;
   onToggleMute: () => void;
+  canFullscreen: boolean;
+  isFullscreen: boolean;
+  onToggleFullscreen: () => void;
   onStartLevel: (levelId: LevelId) => void;
 }
 
@@ -25,6 +28,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   unlockedStickers,
   muted,
   onToggleMute,
+  canFullscreen,
+  isFullscreen,
+  onToggleFullscreen,
   onStartLevel,
 }) => {
   const nextRecommendedLevel: LevelId =
@@ -113,6 +119,29 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               )}
               <span className="hidden landscape:inline">{muted ? 'Bisu' : 'Suara'}</span>
             </button>
+
+            {canFullscreen && (
+              <button
+                type="button"
+                onClick={onToggleFullscreen}
+                aria-label={isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
+                title={isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'}
+                className={`flex items-center justify-center gap-1.5 px-2.5 tall-landscape:px-3.5 py-1.5 compact-landscape:py-1 tall-landscape:py-2 min-h-[34px] min-w-[34px] tall-landscape:min-h-[40px] rounded-xl tall-landscape:rounded-2xl border-2 font-bold text-xs tall-landscape:text-sm shadow-sm transition-transform active:scale-95 cursor-pointer whitespace-nowrap ${
+                  isFullscreen
+                    ? 'bg-[#FEF3C7] border-[#F59E0B] text-[#B45309]'
+                    : 'bg-white/90 hover:bg-white border-[#E5D5C3] text-[#5C4636]'
+                }`}
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="w-4 h-4 shrink-0" />
+                ) : (
+                  <Maximize2 className="w-4 h-4 shrink-0" />
+                )}
+                <span className="hidden landscape:inline">
+                  {isFullscreen ? 'Keluar' : 'Layar Penuh'}
+                </span>
+              </button>
+            )}
           </div>
         </div>
 

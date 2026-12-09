@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Home, Volume2, VolumeX, Search, Footprints, Puzzle, RotateCcw, ZoomIn, ZoomOut, RotateCw, X } from 'lucide-react';
+import { Home, Volume2, VolumeX, Search, Footprints, Puzzle, RotateCcw, ZoomIn, ZoomOut, RotateCw, X, Maximize2, Minimize2 } from 'lucide-react';
 import {
   CharacterPOV,
   GameScreen,
@@ -36,6 +36,7 @@ import { PicnicParkScene } from './components/scenes/PicnicParkScene';
 import { ReceiptModal } from './components/ReceiptModal';
 import { MemoryPuzzleMode, MemorySequenceModal } from './components/MemorySequenceModal';
 import { VictoryModal } from './components/VictoryModal';
+import { useFullscreen } from './hooks/useFullscreen';
 
 const STORAGE_KEY = 'detektif_kecil_stickers_v1';
 
@@ -77,6 +78,7 @@ export default function App() {
   });
   const [mobileZoom, setMobileZoom] = useState(false);
   const [dismissRotateHint, setDismissRotateHint] = useState(false);
+  const { canFullscreen, isFullscreen, toggleFullscreen } = useFullscreen();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mobileStageScrollRef = useRef<HTMLDivElement | null>(null);
   const msgCounterRef = useRef(1);
@@ -214,6 +216,11 @@ export default function App() {
         handleToggleMute();
         return;
       }
+      if ((e.key === 'f' || e.key === 'F') && canFullscreen) {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
       if (screen === 'TITLE_MENU') {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -247,6 +254,8 @@ export default function App() {
     handleChangePov,
     handleCallAyah,
     handleToggleMute,
+    canFullscreen,
+    toggleFullscreen,
     startLevel,
   ]);
 
@@ -1448,6 +1457,9 @@ export default function App() {
           unlockedStickers={unlockedStickers}
           muted={muted}
           onToggleMute={handleToggleMute}
+          canFullscreen={canFullscreen}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
           onStartLevel={startLevel}
         />
       ) : (
@@ -1542,6 +1554,26 @@ export default function App() {
                       <Volume2 className="w-4 h-4 text-[#16A34A]" />
                     )}
                   </button>
+
+                  {canFullscreen && (
+                    <button
+                      type="button"
+                      onClick={toggleFullscreen}
+                      aria-label={isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
+                      title={isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'}
+                      className={`w-10 h-10 flex items-center justify-center rounded-xl border-2 active:scale-95 transition-transform cursor-pointer ${
+                        isFullscreen
+                          ? 'bg-[#FEF3C7] border-[#F59E0B] text-[#B45309]'
+                          : 'bg-white border-[#E7D8C5] text-[#5C4636]'
+                      }`}
+                    >
+                      {isFullscreen ? (
+                        <Minimize2 className="w-4 h-4" />
+                      ) : (
+                        <Maximize2 className="w-4 h-4" />
+                      )}
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -1889,6 +1921,26 @@ export default function App() {
                     <Volume2 className="w-4 h-4 tall-landscape:w-5 tall-landscape:h-5 text-[#16A34A]" />
                   )}
                 </button>
+
+                {canFullscreen && (
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    aria-label={isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
+                    title={isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'}
+                    className={`p-2 tall-landscape:p-2.5 rounded-xl tall-landscape:rounded-2xl border-2 shadow-md transition-transform active:scale-95 cursor-pointer ${
+                      isFullscreen
+                        ? 'bg-[#FEF3C7] border-[#F59E0B] text-[#B45309]'
+                        : 'bg-[#FFFDF8]/92 hover:bg-white border-[#E7D8C5] text-[#5C4636]'
+                    }`}
+                  >
+                    {isFullscreen ? (
+                      <Minimize2 className="w-4 h-4 tall-landscape:w-5 tall-landscape:h-5" />
+                    ) : (
+                      <Maximize2 className="w-4 h-4 tall-landscape:w-5 tall-landscape:h-5" />
+                    )}
+                  </button>
+                )}
               </div>
             </div>
 
