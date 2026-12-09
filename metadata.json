@@ -1,0 +1,6 @@
+{
+  "name": "Detektif Kecil: Jejak Barang Hilang (PanggilSajaAyah.ID)",
+  "description": "Game petualangan detektif dan mencari benda tersembunyi untuk anak usia 4-9 tahun bersama Razetta, Razeline, Ayah Ismail, dan Bunda Nia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
